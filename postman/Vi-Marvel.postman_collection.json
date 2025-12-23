@@ -1,0 +1,76 @@
+{
+  "info": {
+    "name": "Vi Marvel API",
+    "_postman_id": "8f8bfa7a-6a54-4a3d-bdb5-a9462a7e9d3c",
+    "description": "Requests for the Marvel Movies API (all routes require API_TOKEN).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{apiToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
+    { "key": "apiToken", "value": "YOUR_API_TOKEN", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        },
+        "description": "Returns service and graph cache status."
+      }
+    },
+    {
+      "name": "Movies Per Actor",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/moviesPerActor",
+          "host": ["{{baseUrl}}"],
+          "path": ["moviesPerActor"]
+        },
+        "description": "Lists movies per actor in the configured list."
+      }
+    },
+    {
+      "name": "Actors With Multiple Characters",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/actorsWithMultipleCharacters",
+          "host": ["{{baseUrl}}"],
+          "path": ["actorsWithMultipleCharacters"]
+        },
+        "description": "Actors that played more than one character (deduped, sorted)."
+      }
+    },
+    {
+      "name": "Characters With Multiple Actors",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/charactersWithMultipleActors",
+          "host": ["{{baseUrl}}"],
+          "path": ["charactersWithMultipleActors"]
+        },
+        "description": "Characters portrayed by multiple actors (with movie context)."
+      }
+    }
+  ]
+}
